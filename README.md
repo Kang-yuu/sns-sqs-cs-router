@@ -23,10 +23,10 @@ SNS 토픽 하나로 업무별 SQS 큐에 문의를 나눠 보내는 이벤트 �
 ## 동작 흐름
 
 ```
-CSV 업로드 ─┬─▶ DynamoDB (kyl_customer_inquiries)  ◀── 화면 표시·완료 기록
-            └─▶ SNS (kyl-inquiry-topic)
-                    ├─▶ SQS kyl-support-queue  ─▶ CS 1팀 / CS 2팀 (claim)
-                    └─▶ SQS kyl-product-queue  ─▶ 물류팀 (all)
+CSV 업로드 ─┬─▶ DynamoDB (customer_inquiries)  ◀── 화면 표시·완료 기록
+            └─▶ SNS (inquiry-topic)
+                    ├─▶ SQS support-queue  ─▶ CS 1팀 / CS 2팀 (claim)
+                    └─▶ SQS product-queue  ─▶ 물류팀 (all)
 ```
 
 SNS 메시지에는 `inquiry_id`와 `event_id`만 담깁니다. 제목·본문 등 화면에 보이는 값은 항상 DynamoDB에서 읽습니다.
@@ -78,15 +78,15 @@ python test_queue_client.py   # 성공하면 "ok" 출력
   - `WORKSPACES`: 화면의 창구 이름 → (팀 이름, 작업 방식 `claim`/`all`).
   - `CLAIM_BATCH`, `CLAIM_VISIBILITY`, `RECEIVE_ROUNDS`, `RECEIVE_VISIBILITY`, `RECEIVE_IDLE_ROUNDS`: 수신 건수·점유 시간·반복 횟수.
 - `db.py`
-  - `TABLE_NAME`: DynamoDB 테이블 이름 (`kyl_customer_inquiries`).
+  - `TABLE_NAME`: DynamoDB 테이블 이름.
 
 ### 필요한 AWS 리소스
 
-코드는 아래 리소스가 이미 있다고 가정하며, 만들지는 않습니다.
+코드는 아래 리소스가 이미 있다고 가정하며, 만들지는 않습니다. 아래 이름은 예시이며, 실제 이름은 `db.py`의 `TABLE_NAME`과 `queue_client.py`의 `TEAM_QUEUES`·`TOPIC_ARN`에 맞춰야 합니다.
 
-- DynamoDB 테이블 `kyl_customer_inquiries` (파티션 키 `inquiry_id`, 문자열)
-- SNS 토픽 `kyl-inquiry-topic`
-- SQS 큐 `kyl-support-queue`, `kyl-product-queue` — 둘 다 위 토픽을 구독해야 합니다. 코드가 SNS 봉투(`Message` 필드)를 벗겨 읽으므로 원시 메시지 전송(raw message delivery)은 끈 상태여야 합니다.
+- DynamoDB 테이블 `customer_inquiries` (파티션 키 `inquiry_id`, 문자열)
+- SNS 토픽 `inquiry-topic`
+- SQS 큐 `support-queue`, `product-queue` — 둘 다 위 토픽을 구독해야 합니다. 코드가 SNS 봉투(`Message` 필드)를 벗겨 읽으므로 원시 메시지 전송(raw message delivery)은 끈 상태여야 합니다.
 - 실행 자격 증명(또는 `AWS_ROLE_ARN`의 역할)에 필요한 권한: DynamoDB `Scan`·`GetItem`·`UpdateItem`·`BatchWriteItem`, SNS `Publish`, SQS `ReceiveMessage`·`DeleteMessage`·`ChangeMessageVisibility`·`GetQueueAttributes`. `AWS_ROLE_ARN`을 쓰면 `sts:AssumeRole`도 필요합니다.
 
 ### CSV 형식
