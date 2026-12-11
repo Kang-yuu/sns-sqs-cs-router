@@ -31,6 +31,22 @@ CSV 업로드 ─┬─▶ DynamoDB (customer_inquiries)  ◀── 화면 표�
 
 SNS 메시지에는 `inquiry_id`와 `event_id`만 담깁니다. 제목·본문 등 화면에 보이는 값은 항상 DynamoDB에서 읽습니다.
 
+### 설계 자료
+
+![설계 자료 01쪽](docs/design/01.png)
+![설계 자료 02쪽](docs/design/02.png)
+![설계 자료 03쪽](docs/design/03.png)
+![설계 자료 04쪽](docs/design/04.png)
+![설계 자료 05쪽](docs/design/05.png)
+![설계 자료 06쪽](docs/design/06.png)
+![설계 자료 07쪽](docs/design/07.png)
+![설계 자료 08쪽](docs/design/08.png)
+![설계 자료 09쪽](docs/design/09.png)
+![설계 자료 10쪽](docs/design/10.png)
+![설계 자료 11쪽](docs/design/11.png)
+![설계 자료 12쪽](docs/design/12.png)
+![설계 자료 13쪽](docs/design/13.png)
+
 ## 폴더 구조
 
 ```
@@ -39,6 +55,7 @@ db.py                  DynamoDB 조회·일괄 저장·팀별 완료 처리
 queue_client.py        AWS 설정, AssumeRole, SNS 발행, SQS 수신·점유·반납·삭제
 test_queue_client.py   queue_client 자체 점검 (가짜 SQS/SNS 사용, AWS 호출 없음)
 requirements.txt       의존성
+docs/design/           설계 자료 이미지
 ```
 
 ## 설치·실행
