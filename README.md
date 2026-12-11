@@ -1,6 +1,6 @@
 # event-router
 
-고객 문의를 DynamoDB에 저장하고, SNS → SQS로 팀별 큐에 나눠 보낸 뒤 각 팀이 Streamlit 화면에서 처리·완료하는 문의 처리 앱입니다.
+SNS 토픽 하나로 업무별 SQS 큐에 문의를 나눠 보내는 이벤트 라우터입니다. 문의는 DynamoDB에 저장하고, 각 팀은 Streamlit 화면에서 자기 큐의 문의를 처리·완료합니다.
 
 ## 주요 기능
 
