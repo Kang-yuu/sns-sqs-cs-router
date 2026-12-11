@@ -13,7 +13,10 @@ REGION = os.environ.get("AWS_DEFAULT_REGION", "ap-northeast-2")
 ROLE_ARN = os.environ.get("AWS_ROLE_ARN")
 ROLE_SESSION_NAME = os.environ.get("AWS_ROLE_SESSION_NAME", "dynamo-streamlit-app")
 
-ACCOUNT_ID = "383654655155"
+# 큐 URL·토픽 ARN 에 들어가는 계정 ID. 저장소에 남기지 않도록 .env 에서 읽는다.
+ACCOUNT_ID = os.environ.get("AWS_ACCOUNT_ID", "")
+if not ACCOUNT_ID:
+    logging.getLogger("aws-queue").warning("AWS_ACCOUNT_ID 가 비어 있습니다. .env 에 설정하세요.")
 TEAM_QUEUES = {
     "CS팀": f"https://sqs.{REGION}.amazonaws.com/{ACCOUNT_ID}/kyl-support-queue",
     "물류팀": f"https://sqs.{REGION}.amazonaws.com/{ACCOUNT_ID}/kyl-product-queue",

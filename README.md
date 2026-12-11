@@ -55,6 +55,7 @@ python test_queue_client.py   # 성공하면 "ok" 출력
 
 | 변수 | 기본값 | 설명 |
 |---|---|---|
+| `AWS_ACCOUNT_ID` | (없음, **필수**) | SQS 큐 URL과 SNS 토픽 ARN을 만드는 AWS 계정 ID |
 | `AWS_DEFAULT_REGION` | `ap-northeast-2` | 모든 AWS 리소스의 리전 |
 | `AWS_ROLE_ARN` | (없음) | 설정하면 STS AssumeRole로 받은 임시 자격 증명을 씁니다. 없으면 boto3 기본 자격 증명(환경 변수, `~/.aws` 등)을 씁니다. |
 | `AWS_ROLE_SESSION_NAME` | `dynamo-streamlit-app` | AssumeRole 세션 이름 |
@@ -63,7 +64,6 @@ python test_queue_client.py   # 성공하면 "ok" 출력
 ### 코드 안의 설정
 
 - `queue_client.py`
-  - `ACCOUNT_ID`: SQS URL과 SNS ARN을 만드는 AWS 계정 ID. **다른 계정에서 쓰려면 자기 계정 ID로 바꿔야 합니다.**
   - `TEAM_QUEUES`: 팀 이름 → SQS 큐 URL. 팀 수가 완료(`DONE`) 판정 기준입니다.
   - `TOPIC_ARN`: 발행할 SNS 토픽.
   - `WORKSPACES`: 화면의 창구 이름 → (팀 이름, 작업 방식 `claim`/`all`).
