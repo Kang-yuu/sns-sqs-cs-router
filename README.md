@@ -33,6 +33,8 @@ SNS 메시지에는 `inquiry_id`와 `event_id`만 담깁니다. 제목·본문 �
 
 ### 설계 자료
 
+원본 슬라이드: [AWS를 활용한 고객 문의 활용 서비스 설계.pdf](<docs/AWS를 활용한 고객 문의 활용 서비스 설계.pdf>)
+
 ![설계 자료 01쪽](docs/design/01.png)
 ![설계 자료 02쪽](docs/design/02.png)
 ![설계 자료 03쪽](docs/design/03.png)
@@ -55,6 +57,7 @@ db.py                  DynamoDB 조회·일괄 저장·팀별 완료 처리
 queue_client.py        AWS 설정, AssumeRole, SNS 발행, SQS 수신·점유·반납·삭제
 test_queue_client.py   queue_client 자체 점검 (가짜 SQS/SNS 사용, AWS 호출 없음)
 requirements.txt       의존성
+docs/                  설계 자료 PDF
 docs/design/           설계 자료 이미지
 ```
 
